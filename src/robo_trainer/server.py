@@ -93,9 +93,32 @@ def create_server() -> FastMCP:
     return server
 
 
+_USAGE = """robo-trainer-mcp: a local MCP server for training and nutrition logs.
+
+Usage:
+  robo-trainer-mcp            run the server on stdio (your MCP client starts this)
+  robo-trainer-mcp export [FILE] [--force]
+                              write your data to one JSON file
+  robo-trainer-mcp --version  print the version
+  robo-trainer-mcp --help     show this help
+
+Add it to your MCP client rather than running it by hand. Your data lives in
+~/.robo-trainer (set ROBO_TRAINER_HOME to move it). Docs:
+https://github.com/gerardrecinto/robo-trainer-mcp
+"""
+
+
 def main() -> None:
     import sys
 
+    if sys.argv[1:2] in (["--help"], ["-h"]):
+        print(_USAGE, end="")
+        return
+    if sys.argv[1:2] in (["--version"], ["-V"]):
+        from importlib.metadata import version
+
+        print(version("robo-trainer-mcp"))
+        return
     if sys.argv[1:2] == ["export"]:
         from .export import main as export_main
 
