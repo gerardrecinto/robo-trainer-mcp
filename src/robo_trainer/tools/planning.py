@@ -189,6 +189,10 @@ def register(mcp: Any, audit: Callable) -> None:
                 "SELECT date, exercise, weight_kg, reps, rpe FROM training_log WHERE date BETWEEN ? AND ? ORDER BY date, id",
                 (first.isoformat(), end.isoformat()),
             ).fetchall()]
+            sessions = [dict(r) for r in conn.execute(
+                "SELECT kind, COUNT(*) sessions, ROUND(SUM(minutes), 1) minutes FROM session_log WHERE date BETWEEN ? AND ? GROUP BY kind ORDER BY kind",
+                (first.isoformat(), end.isoformat()),
+            ).fetchall()]
             sleep = conn.execute(
                 "SELECT COUNT(*) n, AVG(hours) hours, AVG(quality) quality FROM sleep_log WHERE date BETWEEN ? AND ?",
                 (first.isoformat(), end.isoformat()),
@@ -205,10 +209,11 @@ def register(mcp: Any, audit: Callable) -> None:
             "mood_days_logged": mood["n"],
             "avg_stress": round(mood["stress"], 1) if mood["n"] else None,
         }
+        result["logged_cardio_mobility_sessions"] = sessions
         result["overreaching"] = planner.overreaching_signal(rows, end)
         result["notes"] = [
             "Logged sets are matched to planned exercises by name (case and punctuation ignored). Sets logged under a different name show as different_work.",
-            "Cardio and mobility sessions are not loggable with training_log_set, so they are listed as not_loggable and left out of the counts.",
+            "Cardio and mobility sessions are not loggable as sets, so they are left out of the set counts. Log them with training_log_session; logged_cardio_mobility_sessions shows what you did.",
             planner.NOTICE,
         ]
         return json.dumps(result, indent=2)

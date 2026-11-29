@@ -12,6 +12,9 @@ from robo_trainer.formulas import percent_for_reps_to_failure as _percent_for_re
 from robo_trainer.validation import check, check_date, check_name, check_note, sample
 
 
+SESSION_KINDS = ("cardio", "mobility", "conditioning")
+
+
 def register(mcp: Any, audit: Callable) -> None:
     init_db()
 
@@ -45,6 +48,39 @@ def register(mcp: Any, audit: Callable) -> None:
         return json.dumps({
             "logged": {"exercise": exercise, "set": set_num, "weight_kg": weight_kg, "reps": reps, "rpe": rpe},
             "estimated_1rm_kg": _epley_1rm(weight_kg, reps),
+        })
+
+    @mcp.tool()
+    def training_log_session(
+        kind: str,
+        minutes: float,
+        activity: str = "",
+        distance_km: float = 0.0,
+        rpe: float = 0.0,
+        date: str = "",
+        notes: str = "",
+    ) -> str:
+        """Log a cardio, mobility or conditioning session: kind (cardio, mobility, conditioning), minutes, optional activity, distance_km and RPE (1-10)."""
+        audit("training_log_session", {"kind": kind, "minutes": minutes})
+        if kind not in SESSION_KINDS:
+            return f"kind must be one of: {', '.join(SESSION_KINDS)}."
+        err = check(minutes=(minutes, 1, 600), distance_km=(distance_km, 0, 1000), rpe=(rpe, 0, 10))
+        err = err or (check_name("activity", activity) if activity else None) or check_date(date=date) or check_note(notes)
+        if err:
+            return err
+        d = date or datetime.now().strftime("%Y-%m-%d")
+        with get_conn() as conn:
+            conn.execute(
+                "INSERT INTO session_log (date, kind, activity, minutes, distance_km, rpe, notes) VALUES (?,?,?,?,?,?,?)",
+                (d, kind, activity or None, minutes, distance_km or None, rpe or None, notes or None),
+            )
+            week = conn.execute(
+                "SELECT COUNT(*) n, SUM(minutes) m FROM session_log WHERE kind=? AND date BETWEEN date(?, '-6 days') AND ?",
+                (kind, d, d),
+            ).fetchone()
+        return json.dumps({
+            "logged": {"date": d, "kind": kind, "activity": activity or None, "minutes": minutes, "distance_km": distance_km or None, "rpe": rpe or None},
+            "last_7_days": {"sessions": week["n"], "minutes": round(week["m"] or 0, 1)},
         })
 
     @mcp.tool()

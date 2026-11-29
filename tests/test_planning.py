@@ -530,3 +530,16 @@ def test_extra_sets_of_one_exercise_do_not_complete_other_exercises(planned, ser
     finished = call(server, "plan_review_progress", weeks=1, as_of=session["date"])
     assert finished["sessions"][0]["status"] == "done"
     assert finished["totals"]["set_completion_pct"] == 100.0
+
+
+def test_review_progress_lists_logged_cardio_and_mobility(server):
+    call(server, "profile_set", **PROFILE)
+    call(server, "plan_generate", weeks=2, start_date=MONDAY)
+    call(server, "training_log_session", kind="cardio", minutes=30, date="2026-11-10")
+    call(server, "training_log_session", kind="cardio", minutes=20, date="2026-11-12")
+    call(server, "training_log_session", kind="mobility", minutes=10, date="2026-11-12")
+    out = call(server, "plan_review_progress", weeks=1, as_of="2026-11-15")
+    assert out["logged_cardio_mobility_sessions"] == [
+        {"kind": "cardio", "sessions": 2, "minutes": 50.0},
+        {"kind": "mobility", "sessions": 1, "minutes": 10.0},
+    ]

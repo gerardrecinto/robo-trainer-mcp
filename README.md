@@ -163,7 +163,7 @@ Empty-database results are labelled `sample_data: true` so made-up demo values a
 ```
                  ┌──────────────────────────────────┐
                  │        MCP client (LLM)           │
-                 │   reasons across all 36 tools     │
+                 │   reasons across all 37 tools     │
                  └─────────────┬────────────────────┘
                                │  MCP Protocol (stdio)
                  ┌─────────────▼────────────────────┐
@@ -183,7 +183,7 @@ All personal data stays in `~/.robo-trainer/data.db`. No account required. Every
 
 ---
 
-## Tools: 36 total
+## Tools: 37 total
 
 ### Nutrition
 | Tool | Description |
@@ -204,6 +204,7 @@ All personal data stays in `~/.robo-trainer/data.db`. No account required. Every
 | `training_estimate_1rm_from_rpe` | Estimate your 1RM from a set and its RPE |
 | `training_get_volume_trend` | Weekly volume trend over N weeks |
 | `training_get_session_history` | Session history for an exercise |
+| `training_log_session` | Log a cardio, mobility or conditioning session: minutes, activity, distance, RPE, with the last 7 days total |
 | `training_log_bodyweight` | Log bodyweight in kg for a date |
 | `training_get_bodyweight_trend` | Bodyweight trend, net change, average over N days |
 | `training_check_overreaching` | Flag overreaching risk from rising volume + rising RPE |
@@ -242,7 +243,7 @@ All personal data stays in `~/.robo-trainer/data.db`. No account required. Every
 | `plan_adjust` | Revise the plan for low readiness, missed days, an equipment change or a limitation, with a diff |
 | `plan_review_progress` | Planned versus logged sets by exercise over the last N weeks, remaining sets, sleep, stress and overreaching context |
 
-Cardio and mobility sessions appear in plans, but `training_log_set` only records weight and reps, so those sessions cannot be logged and `plan_review_progress` leaves them out of its counts.
+Cardio and mobility sessions appear in plans. Log them with `training_log_session`; `plan_review_progress` lists them under `logged_cardio_mobility_sessions` and leaves them out of the set counts.
 
 ### Mental Performance
 | Tool | Description |
@@ -266,7 +267,7 @@ pytest                      # unit, integration and stdio end-to-end tests
 npm ci && npm test          # website tests in Chromium, Firefox and WebKit
 ```
 
-The tests run the real server against a real SQLite file, and start it as a subprocess to speak MCP over stdio. A golden list pins all 36 tool names. Several tests check formulas against values worked out by hand or from a published example.
+The tests run the real server against a real SQLite file, and start it as a subprocess to speak MCP over stdio. A golden list pins all 37 tool names. Several tests check formulas against values worked out by hand or from a published example.
 
 | Stage | Trigger | What runs |
 |---|---|---|

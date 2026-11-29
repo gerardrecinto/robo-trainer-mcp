@@ -88,6 +88,18 @@ CREATE TABLE IF NOT EXISTS event_log (
     created_at          TEXT DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS session_log (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    date        TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    activity    TEXT,
+    minutes     REAL NOT NULL,
+    distance_km REAL,
+    rpe         REAL,
+    notes       TEXT,
+    created_at  TEXT DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS user_profile (
     id          INTEGER PRIMARY KEY CHECK (id = 1),
     data        TEXT NOT NULL,
