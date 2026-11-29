@@ -94,3 +94,41 @@ def test_check_overreaching_returns_demo_when_no_data():
     assert result["exercise"] == "squat"
     assert result["risk"] in ("elevated", "moderate", "low", "insufficient_data")
     assert "recommendation" in result
+
+
+def test_log_session_and_weekly_total(tmp_path, monkeypatch):
+    monkeypatch.setenv("ROBO_TRAINER_HOME", str(tmp_path))
+    from tests.helpers import call, purge_robo_trainer
+
+    purge_robo_trainer()
+    from robo_trainer.server import create_server
+
+    server = create_server()
+    a = call(server, "training_log_session", kind="cardio", minutes=30, activity="run", distance_km=5, rpe=6, date="2026-11-09")
+    assert a["logged"]["kind"] == "cardio" and a["last_7_days"] == {"sessions": 1, "minutes": 30.0}
+    b = call(server, "training_log_session", kind="cardio", minutes=20, date="2026-11-11")
+    assert b["last_7_days"] == {"sessions": 2, "minutes": 50.0}
+    c = call(server, "training_log_session", kind="mobility", minutes=15, date="2026-11-11")
+    assert c["last_7_days"] == {"sessions": 1, "minutes": 15.0}
+
+
+def test_log_session_rejects_bad_input(tmp_path, monkeypatch):
+    monkeypatch.setenv("ROBO_TRAINER_HOME", str(tmp_path))
+    import asyncio
+
+    from tests.helpers import purge_robo_trainer
+
+    purge_robo_trainer()
+    from robo_trainer.server import create_server
+
+    server = create_server()
+
+    def text(**kw):
+        res = asyncio.run(server.call_tool("training_log_session", kw))
+        blocks = res[0] if isinstance(res, tuple) else res
+        return blocks[0].text
+
+    assert "kind must be one of" in text(kind="swim", minutes=30)
+    assert "minutes" in text(kind="cardio", minutes=0)
+    assert "minutes" in text(kind="cardio", minutes=601)
+    assert "rpe" in text(kind="cardio", minutes=30, rpe=11)
