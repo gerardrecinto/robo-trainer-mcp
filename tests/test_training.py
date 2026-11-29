@@ -114,8 +114,9 @@ def test_log_session_and_weekly_total(tmp_path, monkeypatch):
 
 def test_log_session_rejects_bad_input(tmp_path, monkeypatch):
     monkeypatch.setenv("ROBO_TRAINER_HOME", str(tmp_path))
-    from tests.helpers import purge_robo_trainer
     import asyncio
+
+    from tests.helpers import purge_robo_trainer
 
     purge_robo_trainer()
     from robo_trainer.server import create_server

@@ -11,7 +11,6 @@ from robo_trainer.formulas import epley_1rm as _epley_1rm
 from robo_trainer.formulas import percent_for_reps_to_failure as _percent_for_reps_to_failure
 from robo_trainer.validation import check, check_date, check_name, check_note, sample
 
-
 SESSION_KINDS = ("cardio", "mobility", "conditioning")
 
 
