@@ -1,5 +1,7 @@
 # robo-trainer-mcp
 
+**Live site:** [https://gerardrecinto.github.io/robo-trainer-mcp/](https://gerardrecinto.github.io/robo-trainer-mcp/)
+
 ![CI](https://github.com/gerardrecinto/robo-trainer-mcp/actions/workflows/ci.yml/badge.svg)
 ![Release](https://github.com/gerardrecinto/robo-trainer-mcp/actions/workflows/release.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)
