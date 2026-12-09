@@ -4,7 +4,8 @@
 
 Added
 - `training_log_session` logs cardio, mobility and conditioning sessions (minutes, activity, distance, RPE). `plan_review_progress` lists them under `logged_cardio_mobility_sessions`. 37 tools in total.
-- `robo-trainer-mcp export [FILE]` writes every table in the local database to one JSON file with row counts, so your data is not locked in. The file is created private (mode 600), the database is opened read-only, and an existing file is not replaced without `--force`. There is no import command yet.
+- `robo-trainer-mcp export [FILE]` writes every table in the local database to one JSON file with row counts, so your data is not locked in. The file is created private (mode 600), the database is opened read-only, and an existing file is not replaced without `--force`.
+- `robo-trainer-mcp import FILE` restores an export file. It rejects unknown tables and columns, runs in one transaction, and refuses to add to a database that already holds data.
 - `robo-trainer-mcp --help` and `--version`. Before, any argument other than `export` started the server and waited on stdin, so running `--help` by hand looked like a hang.
 
 ## 1.3.0 - 2026-11-07

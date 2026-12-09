@@ -98,6 +98,7 @@ _USAGE = """robo-trainer-mcp: a local MCP server for training and nutrition logs
 Usage:
   robo-trainer-mcp            run the server on stdio (your MCP client starts this)
   robo-trainer-mcp export [FILE] [--force]
+  robo-trainer-mcp import FILE
                               write your data to one JSON file
   robo-trainer-mcp --version  print the version
   robo-trainer-mcp --help     show this help
@@ -123,6 +124,10 @@ def main() -> None:
         from .export import main as export_main
 
         sys.exit(export_main(sys.argv[2:]))
+    if sys.argv[1:2] == ["import"]:
+        from .importer import main as import_main
+
+        sys.exit(import_main(sys.argv[2:]))
     create_server().run()
 
 

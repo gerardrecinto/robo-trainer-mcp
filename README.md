@@ -40,7 +40,9 @@ No uv? Use pip instead: `pip install git+https://github.com/gerardrecinto/robo-t
 
 Your data lives in `~/.robo-trainer`. Set `ROBO_TRAINER_HOME` to put it somewhere else.
 
-To take your data with you, run `robo-trainer-mcp export` (or `robo-trainer-mcp export my-data.json`). It writes every table to one JSON file with row counts, readable by any tool, with permissions limited to you. It opens the database read-only, so it cannot change your log, and it will not overwrite a file unless you pass `--force`. There is no import command yet.
+To take your data with you, run `robo-trainer-mcp export` (or `robo-trainer-mcp export my-data.json`). It writes every table to one JSON file with row counts, readable by any tool, with permissions limited to you. It opens the database read-only, so it cannot change your log, and it will not overwrite a file unless you pass `--force`.
+
+To restore on a new machine, run `robo-trainer-mcp import my-data.json`. It checks the file first, then adds every row in one step, so a bad file changes nothing. It only fills empty tables and refuses if any table already holds data, so it cannot mix two logs. The one exception is your nutrition goals, a single default row that the file replaces.
 
 ![demo](docs/assets/demo.gif)
 
