@@ -20,7 +20,7 @@
 Needs Python 3.12 or later.
 
 ```bash
-uvx --from git+https://github.com/gerardrecinto/robo-trainer-mcp robo-trainer-mcp
+uvx --python 3.12 --from git+https://github.com/gerardrecinto/robo-trainer-mcp robo-trainer-mcp
 ```
 
 Then add it to your MCP client (for example Claude Desktop, `~/Library/Application Support/Claude/claude_desktop_config.json`) and restart the client:
@@ -30,7 +30,7 @@ Then add it to your MCP client (for example Claude Desktop, `~/Library/Applicati
   "mcpServers": {
     "trainer": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/gerardrecinto/robo-trainer-mcp", "robo-trainer-mcp"]
+      "args": ["--python", "3.12", "--from", "git+https://github.com/gerardrecinto/robo-trainer-mcp", "robo-trainer-mcp"]
     }
   }
 }
