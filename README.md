@@ -11,7 +11,7 @@
 
 ![Robo Trainer MCP logo](docs/assets/logo.svg)
 
-**A local training and nutrition log, calculators and plan generator for lifters and general fitness.** It keeps food, lifts, sleep, recovery and mood in one place so your AI assistant can answer "why did my squat stall?" from your own data, and it can build and adjust a rule-based program from your goals, equipment and schedule. It is for people who already use an MCP client such as Claude Desktop. Nothing leaves your machine except food search.
+**A local training and nutrition log, calculators and plan generator for lifters and general fitness.** It keeps food, lifts, sleep, recovery and mood in one place so your AI assistant can answer "why did my squat stall?" from your own data, and it can build and adjust a rule-based program from your goals, equipment and schedule. It is for people who already use an MCP client such as Claude Desktop. The server stores your logs in local SQLite. Your MCP client receives the results of tools it calls and may send them to its model provider under the client's data settings. Food search sends your query to Open Food Facts.
 
 **Try the calculators in your browser, no install:** https://gerardrecinto.github.io/robo-trainer-mcp/
 
