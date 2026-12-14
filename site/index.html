@@ -149,7 +149,7 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 
 <header class="hero" id="top"><div class="wrap">
   <h1>One local server that lets your MCP client see your <em>whole</em> training picture.</h1>
-  <p class="lede">An MCP server for nutrition, strength training, powerlifting, strongman, recovery and mood. Your food log, lifts, sleep and stress live in one local database, so Claude can reason across them. Nothing leaves your machine except food search.</p>
+  <p class="lede">An MCP server for nutrition, strength training, powerlifting, strongman, recovery and mood. Your food log, lifts, sleep and stress live in one local database, so Claude can reason across them. Your MCP client receives the results of tools it calls and may send them to its model provider. Food search sends your query to Open Food Facts.</p>
   <div class="cta"><a class="btn primary" href="#try">Run the calculators</a><a class="btn" href="#tools">Browse the tools</a></div>
   <div class="stats"><div><b id="n-tools">37</b>tools</div><div><b>7</b>areas</div><div><b>0</b>accounts</div></div>
   <p class="note" style="margin-top:14px">Install in one line: <a href="#install">see the install options</a></p>
@@ -206,7 +206,7 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 
 <section><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">One local MCP server. Your data stays in a SQLite file on your machine.</p>
+  <p class="sub">The training log lives in a SQLite file on your machine. Check your MCP client's data settings before sharing sensitive logs with its model.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Log in one place</h3><p>Meals, sets, bodyweight, sleep and mood go into one local database, so a client can read all of it together.</p></div>
     <div class="step"><div class="n">2</div><h3>Ask across areas</h3><p>A client can pull volume, sleep, nutrition and mood in one answer, then reason about why a lift has stalled.</p></div>
